@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From views to contact · Short Squeeze × DANO</title>
+  <meta name="description" content="When do shoppers contact sellers on Avito? Explore repeat views and contact rates across 80,993 observations in this DANO project by Short Squeeze.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="chart.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="34">Short Squeeze</a>
+  <nav aria-label="Sections"><a href="#chart">Results</a><a href="#method">Methods</a>
+    <a class="slides" href="https://docs.google.com/presentation/d/1cLWkG2NQgEjxZbl2XIl5SncJKCNLFJ0TGSoHaS1Wigc/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Slides (RU) <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div>
+      <div class="kicker"><i></i> DANO &nbsp;×&nbsp; Avito &nbsp; / &nbsp; Data analysis</div>
+      <h1>From views<br><em>to contact</em></h1>
+      <p>When shoppers return to the same listing on Avito, how often do they contact the seller?</p>
+    </div>
+    <img class="art" src="jacket.svg" alt="A shopper revisits a jacket listing and sends a message." width="490" height="354">
+  </section>
+  <section id="chart" class="wrap" aria-labelledby="results-title">
+    <div class="panel">
+      <div class="chartHead">
+        <h2 id="results-title">Contact rate by view count</h2>
+        <div id="filters" role="group" aria-label="Source of the first visit">
+          <button data-source="all" aria-pressed="true">All</button>
+          <button data-source="recommendations" aria-pressed="false">Recommendations</button>
+          <button data-source="search" aria-pressed="false">Search</button>
+          <button data-source="other" aria-pressed="false">Other</button>
+        </div>
+      </div>
+      <div class="chartBody">
+        <div class="metric" aria-live="polite">
+          <div class="small" id="sample">All sources · N = 80,993</div>
+          <strong id="gap">+41.11 <small>pp</small></strong>
+          <p>Gap in percentage points between shoppers with two and three views</p>
+          <div class="pair"><span>2 views</span><b id="two">17.68%</b></div>
+          <div class="pair"><span>3 views</span><b id="three">58.79%</b></div>
+        </div>
+        <div class="visual">
+          <div id="plot" role="group" aria-label="Contact rate by view count. Select a point to see the counts."></div>
+          <div class="caption">Views of the same listing by one shopper</div>
+          <output id="detail" aria-live="polite"></output>
+        </div>
+      </div>
+      <noscript>Enable JavaScript to explore the chart and compare traffic sources.</noscript>
+      <details>
+        <summary>View chart data</summary>
+        <table><thead><tr><th>Views</th><th>Rows</th><th>Contacts</th><th>Rate</th></tr></thead><tbody id="rows"></tbody></table>
+      </details>
+    </div>
+    <p class="note">A contact means a message, a call or a delivery request. We cannot tell whether a purchase followed. The filters show how the shopper first reached the listing.</p>
+  </section>
+  <section class="wrap context">
+    <div class="kicker"><i></i> Testing the hypothesis</div>
+    <h2>Why does the third<br>view stand out?</h2>
+    <div class="checks">
+      <article>
+        <h3>Is it the listing itself?</h3>
+        <p>We compared different shoppers on the same 472 listings. Here, we count only contacts made on the day of the first visit.</p>
+        <div class="bar" id="same"><div>Matched shoppers <b>28.38 pp</b></div><i></i></div>
+        <div class="bar alt" id="prev"><div>Previous day’s visitors <b>1.93 pp</b></div><i></i></div>
+        <p>The gap was much smaller for people who visited those listings a day earlier. Listing popularity alone seems unlikely to explain the full difference.</p>
+      </article>
+      <article>
+        <h3>Does a wider choice matter?</h3>
+        <p>Among shoppers who arrived through recommendations, we grouped visits by how many different listings the shopper had seen in the category.</p>
+        <div class="bar" id="few"><div>2–6 listings <b>42.23 pp</b></div><i></i></div>
+        <div class="bar alt" id="many"><div>38 or more listings <b>32.56 pp</b></div><i></i></div>
+        <p>The gap was smaller for shoppers browsing more listings. They may return to several items simply to compare them again.</p>
+      </article>
+    </div>
+    <p class="note">Both charts show gaps in contact rates in percentage points (pp), on a scale from 0 to 50. For the previous day, we group visitors by whether the matched shopper later viewed the listing three times or twice.</p>
+  </section>
+  <section class="wrap conclusion">
+    <div class="kicker"><i></i> Takeaway</div>
+    <h2>A third view may signal interest</h2>
+    <p>We know the total number of views, but a shopper could have messaged the seller before returning for a third look. To learn whether showing the listing again leads to more first contacts, we would need an experiment.</p>
+  </section>
+  <section id="method" class="wrap method">
+    <h2>How we measured it</h2>
+    <details open><summary>From 83,841 rows to 80,993</summary><p>We studied clothing, footwear and accessories on Avito. We marked negative prices as missing, merged records that differed only in buyer account age, and removed exact duplicates. That left 80,998 rows. We then excluded four rows for two unusually priced listings and one row with 460 views.</p></details>
+    <details><summary>Comparing groups of shoppers</summary><p>There are 80,360 distinct shopper–listing pairs. Some appear in multiple rows. For each view count we divide rows with a contact by all rows in that group. We compare groups by their final view counts. The last point pools all observations with at least 10 views. We calculate gaps before rounding.</p></details>
+    <details><summary>Checking for a straight line</summary><p>Across all sources, the contact rate rises by 4.95 percentage points from one view to two, by 41.11 from two to three and by 22.93 from three to four. A straight line assumes the same increase at every step. At three views, our linear model predicts a 39.04% contact rate. We observed 58.79%.</p></details>
+    <details><summary>Matching shoppers on the same listing</summary><p>We removed every shopper–listing pair with multiple rows. Within each listing, we matched two-view and three-view shoppers whose first visits were at least two days apart. For each visit we also measured the same-day contact rate among people who first opened that listing the day before. We averaged 1,889 matches within listings, then gave each of the 472 listings equal weight.</p></details>
+  </section>
+</main>
+<footer class="wrap"><span>Team Short Squeeze · DANO × Avito</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Source data and intermediate exports
+/data/
+*.xlsx
+*.xls
+*.csv
+*.parquet
+*.zip
+*.tsv
+*.feather
+*.pkl
+*.sqlite*
+*.ipynb_checkpoints/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+.vscode/
+.idea/
