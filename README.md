@@ -2,7 +2,7 @@
 
 **Team Short Squeeze · DANO**
 
-[Analysis notebook](analysis.ipynb) · [Team slides in Russian](https://docs.google.com/presentation/d/1cLWkG2NQgEjxZbl2XIl5SncJKCNLFJ0TGSoHaS1Wigc/edit?usp=drivesdk) · [Interactive report files](docs/)
+[**Explore the interactive report ↗**](https://antonshell7.github.io/dano_avito/) · [Analysis notebook](analysis.ipynb) · [Team slides in Russian](https://docs.google.com/presentation/d/1cLWkG2NQgEjxZbl2XIl5SncJKCNLFJ0TGSoHaS1Wigc/edit?usp=drivesdk)
 
 How often do shoppers contact a seller when they return to the same listing? We studied 80,993 observations in clothing, footwear and accessories on Avito. A contact means a message, a call or a delivery request.
 
@@ -45,7 +45,7 @@ After resolving disagreements in account age and removing duplicates, 80,998 row
 
 ## GitHub Pages
 
-The static site lives in `docs/`. To publish it after pushing the repository, open **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/docs**, and save. No build command or API keys are needed. See [GitHub’s publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+GitHub Pages serves the [interactive report](https://antonshell7.github.io/dano_avito/) from [docs/](docs/) on the `main` branch. The site uses plain HTML, CSS and JavaScript. No build command or API keys are needed.
 
 ## Team
 
